@@ -15,6 +15,13 @@
 
 html {
   font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 html.dark {

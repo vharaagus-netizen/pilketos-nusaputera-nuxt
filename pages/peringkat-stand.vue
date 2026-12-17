@@ -336,7 +336,7 @@ onBeforeUnmount(() => {
       </span>
       <NuxtLink
         to="/"
-        class="px-4 py-2 rounded-xl font-bold text-xs text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 whitespace-nowrap transition-colors"
+        class="px-4 py-2 rounded-xl font-bold text-xs text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-center transition-colors"
       >
         🗳️ Coba Simulasi E-Voting OSIS di Stand SMA NUSAPUTERA
       </NuxtLink>

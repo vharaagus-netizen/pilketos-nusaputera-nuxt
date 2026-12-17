@@ -14,7 +14,15 @@ watch(
 )
 
 const isBoothPage = computed(() => route.path.startsWith('/bilik-suara'))
+const mobileMenuOpen = ref(false)
 const currentYear = new Date().getFullYear()
+
+watch(
+  () => route.path,
+  () => {
+    mobileMenuOpen.value = false
+  }
+)
 </script>
 
 <template>
@@ -32,28 +40,28 @@ const currentYear = new Date().getFullYear()
                 class="w-full h-full object-contain drop-shadow-sm"
               />
             </div>
-            <div>
+            <div class="min-w-0">
               <div class="font-black text-slate-900 tracking-tight leading-tight flex items-center gap-1.5 text-sm sm:text-base">
                 <span class="text-blue-600">SMA</span>
-                <span>NUSAPUTERA</span>
+                <span class="truncate">NUSAPUTERA</span>
                 <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200/80 hidden sm:inline-block">
                   PILKETOS
                 </span>
               </div>
-              <div class="text-[11px] text-slate-500 font-medium truncate max-w-[200px] sm:max-w-xs flex items-center gap-1">
+              <div class="text-[11px] text-slate-500 font-medium truncate max-w-[155px] sm:max-w-xs flex items-center gap-1">
                 <span>Semarang</span>
                 <span>•</span>
-                <span class="text-indigo-600 font-semibold">Periode {{ config.period }}</span>
+                <span class="text-indigo-600 font-semibold truncate">Periode {{ config.period }}</span>
               </div>
             </div>
           </NuxtLink>
 
-          <!-- Nav Links -->
-          <nav class="flex items-center gap-1.5 sm:gap-3">
+          <!-- Desktop Nav Links -->
+          <nav class="hidden md:flex items-center gap-2 lg:gap-3">
             <NuxtLink
               v-if="!isBoothPage"
               to="/rekomendasi"
-              class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-150"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-semibold transition-all duration-150"
               :class="
                 route.path === '/rekomendasi'
                   ? 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
@@ -61,14 +69,13 @@ const currentYear = new Date().getFullYear()
               "
             >
               <span>🎯</span>
-              <span class="hidden sm:inline">Kuis Rekomendasi</span>
-              <span class="sm:hidden">Kuis</span>
+              <span>Kuis Rekomendasi</span>
             </NuxtLink>
 
             <NuxtLink
               v-if="config.allow_registration && !config.has_voter_session"
               to="/daftar"
-              class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-150"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-semibold transition-all duration-150"
               :class="
                 route.path === '/daftar'
                   ? 'bg-emerald-50 text-emerald-700 font-bold border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800'
@@ -76,14 +83,13 @@ const currentYear = new Date().getFullYear()
               "
             >
               <span>✍️</span>
-              <span class="hidden md:inline">Daftar Pemilih</span>
-              <span class="md:hidden">Daftar</span>
+              <span>Daftar Pemilih</span>
             </NuxtLink>
 
             <NuxtLink
               v-if="!isBoothPage"
               to="/stand-vote"
-              class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-150"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-semibold transition-all duration-150"
               :class="
                 route.path === '/stand-vote' || route.path === '/peringkat-stand'
                   ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
@@ -91,13 +97,12 @@ const currentYear = new Date().getFullYear()
               "
             >
               <span>🏪</span>
-              <span class="hidden lg:inline">Vote Stand</span>
-              <span class="lg:hidden">Stand</span>
+              <span>Vote Stand</span>
             </NuxtLink>
 
             <NuxtLink
               to="/quick-count"
-              class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-150"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-semibold transition-all duration-150"
               :class="
                 route.path === '/quick-count'
                   ? 'bg-indigo-50 text-indigo-700'
@@ -112,14 +117,13 @@ const currentYear = new Date().getFullYear()
                   d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
                 />
               </svg>
-              <span class="hidden sm:inline">Quick Count</span>
-              <span class="sm:hidden">Hasil</span>
+              <span>Quick Count</span>
             </NuxtLink>
 
             <NuxtLink
               v-if="config.has_voter_session"
               to="/bilik-suara"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-150"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-semibold transition-all duration-150"
               :class="
                 isBoothPage
                   ? 'bg-indigo-600 text-white shadow-xs'
@@ -139,7 +143,7 @@ const currentYear = new Date().getFullYear()
             <NuxtLink
               v-else-if="config.is_active"
               to="/masuk"
-              class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-xs hover:bg-indigo-700 active:scale-95 transition-all duration-150"
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 text-white shadow-xs hover:bg-indigo-700 active:scale-95 transition-all duration-150"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
@@ -155,7 +159,7 @@ const currentYear = new Date().getFullYear()
               v-else
               type="button"
               disabled
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-500 cursor-not-allowed border border-slate-300/60 dark:border-slate-700 select-none opacity-80"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-semibold bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-500 cursor-not-allowed border border-slate-300/60 dark:border-slate-700 select-none opacity-80"
               title="Akses masuk pemilih saat ini ditutup oleh panitia"
             >
               <span>🔒 Ditutup</span>
@@ -179,6 +183,102 @@ const currentYear = new Date().getFullYear()
               </svg>
             </NuxtLink>
           </nav>
+
+          <!-- Mobile Actions -->
+          <div class="flex md:hidden items-center gap-1.5 shrink-0">
+            <NuxtLink
+              v-if="config.has_voter_session"
+              to="/bilik-suara"
+              class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-xs"
+            >
+              <span>🗳️</span>
+              <span>Bilik</span>
+            </NuxtLink>
+            <NuxtLink
+              v-else-if="config.is_active"
+              to="/masuk"
+              class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-xs"
+            >
+              <span>Masuk</span>
+            </NuxtLink>
+
+            <ThemeToggle />
+
+            <button
+              type="button"
+              aria-label="Menu Navigasi"
+              class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
+              @click="mobileMenuOpen = !mobileMenuOpen"
+            >
+              <svg v-if="!mobileMenuOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+              <svg v-else class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div
+          v-if="mobileMenuOpen"
+          class="md:hidden pb-4 pt-2 border-t border-slate-200/80 dark:border-slate-800 space-y-1.5"
+        >
+          <NuxtLink
+            v-if="!isBoothPage"
+            to="/"
+            class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+          >
+            <span>🏛️</span>
+            <span>Beranda Pilketos</span>
+          </NuxtLink>
+          <NuxtLink
+            v-if="!isBoothPage"
+            to="/rekomendasi"
+            class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+          >
+            <span>🎯</span>
+            <span>Kuis Rekomendasi Paslon</span>
+          </NuxtLink>
+          <NuxtLink
+            v-if="config.allow_registration && !config.has_voter_session"
+            to="/daftar"
+            class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-semibold text-emerald-700 hover:bg-emerald-50 dark:text-emerald-300 dark:hover:bg-slate-800"
+          >
+            <span>✍️</span>
+            <span>Daftar Pemilih Mandiri</span>
+          </NuxtLink>
+          <NuxtLink
+            v-if="!isBoothPage"
+            to="/stand-vote"
+            class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-semibold text-emerald-700 hover:bg-emerald-50 dark:text-emerald-300 dark:hover:bg-slate-800"
+          >
+            <span>🏪</span>
+            <span>Vote Stand Terbaik</span>
+          </NuxtLink>
+          <NuxtLink
+            v-if="!isBoothPage"
+            to="/peringkat-stand"
+            class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-semibold text-amber-700 hover:bg-amber-50 dark:text-amber-300 dark:hover:bg-slate-800"
+          >
+            <span>🏆</span>
+            <span>Peringkat Stand Terbaik</span>
+          </NuxtLink>
+          <NuxtLink
+            to="/quick-count"
+            class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-semibold text-indigo-700 hover:bg-indigo-50 dark:text-indigo-300 dark:hover:bg-slate-800"
+          >
+            <span>📊</span>
+            <span>Quick Count Pilketos</span>
+          </NuxtLink>
+          <NuxtLink
+            to="/admin/dashboard"
+            class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+          >
+            <span>⚙️</span>
+            <span>Panel Admin / Panitia</span>
+          </NuxtLink>
         </div>
       </div>
     </header>
