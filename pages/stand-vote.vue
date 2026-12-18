@@ -23,9 +23,17 @@ const { refreshConfig } = useSiteConfig()
 
 const { data, refresh } = await useFetch<StandsResponse>('/api/public/stands')
 
-useHead(() => ({
-  title: `Vote Stand Terbaik - ${data.value?.school_name || 'Nusaputera Semarang'}`,
-}))
+const cleanSchoolName = computed(() =>
+  (data.value?.school_name || 'Nusaputera Semarang').replace(/^SMA\s+/i, '')
+)
+
+useSeoMeta({
+  title: () => `Vote Stand Terbaik - ${cleanSchoolName.value}`,
+  ogTitle: () => `Vote Stand Terbaik - ${cleanSchoolName.value}`,
+  ogSiteName: () => cleanSchoolName.value,
+  description: 'Pilih 1 stand pameran terfavoritmu di acara pameran Nusaputera Semarang.',
+  ogDescription: 'Pilih 1 stand pameran terfavoritmu di acara pameran Nusaputera Semarang.',
+})
 
 const receipt = ref<StandReceipt | null>(data.value?.already_voted || null)
 const submittingStandId = ref<number | null>(null)
