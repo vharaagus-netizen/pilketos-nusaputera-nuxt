@@ -23,7 +23,7 @@ const { config } = useSiteConfig()
 const { data, refresh } = await useFetch<LandingResponse>('/api/public/landing')
 
 useHead(() => ({
-  title: `Beranda - ${data.value?.school_name || 'SMA Nusaputera Semarang'}`,
+  title: `Beranda - ${data.value?.school_name || 'Nusaputera Semarang'}`,
 }))
 
 const candidates = computed(() => data.value?.candidates || [])
