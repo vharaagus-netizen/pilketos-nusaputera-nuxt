@@ -43,14 +43,14 @@ export default defineNuxtConfig({
     googlePrivateKey: process.env.GOOGLE_PRIVATE_KEY || '',
     authSessionSecret: process.env.AUTH_SESSION_SECRET || '',
     public: {
-      appName: process.env.NUXT_PUBLIC_APP_NAME || 'PILKETOS SMA Nusaputera Semarang',
+      appName: process.env.NUXT_PUBLIC_APP_NAME || 'PILKETOS  Nusaputera Semarang',
     },
   },
 
   app: {
     head: {
       htmlAttrs: { lang: 'id' },
-      title: 'E-Voting OSIS - SMA Nusaputera Semarang',
+      title: 'E-Voting OSIS - Nusaputera Semarang',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
