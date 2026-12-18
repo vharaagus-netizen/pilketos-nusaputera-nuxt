@@ -24,7 +24,7 @@ const { refreshConfig } = useSiteConfig()
 const { data, refresh } = await useFetch<StandsResponse>('/api/public/stands')
 
 useHead(() => ({
-  title: `Vote Stand Terbaik - ${data.value?.school_name || 'SMA Nusaputera Semarang'}`,
+  title: `Vote Stand Terbaik - ${data.value?.school_name || 'Nusaputera Semarang'}`,
 }))
 
 const receipt = ref<StandReceipt | null>(data.value?.already_voted || null)
